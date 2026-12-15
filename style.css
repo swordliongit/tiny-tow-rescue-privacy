@@ -1,0 +1,111 @@
+@font-face{font-family:Barlow;src:url("assets/Barlow-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url("assets/Barlow-SemiBold.ttf") format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("assets/BarlowCondensed-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+:root {
+  color-scheme:dark;
+  --bg:#14171b; --panel:#1e232a; --raised:#262c35; --line:#2e3540;
+  --rule:#4a5360; --text:#f2f2ee; --muted:#a3abb5; --action:#ffc530;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  font:100% Barlow,Arial,sans-serif;
+}
+* {box-sizing:border-box}
+body {margin:0;background:var(--bg);color:var(--text)}
+.wrap {width:min(90%,70rem);margin-inline:auto}
+a {color:var(--action);text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible {outline:3px solid var(--action);outline-offset:4px}
+.top,footer .wrap {display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.top {min-height:5.25rem;padding-block:.8rem}
+.brand,.langs,.langs a,footer a,summary {display:flex;align-items:center}
+.brand {gap:.75rem;font:700 1.52rem/1 var(--display);letter-spacing:.02em}
+.brand img {height:2.8rem;width:2.8rem;border:1px solid var(--rule);border-radius:.65rem}
+.langs {gap:.25rem}
+.langs a {justify-content:center;min-height:3rem;padding:0 .9rem;border-radius:.45rem;font-weight:600;text-decoration:none}
+.langs a[aria-current] {color:var(--text);background:var(--raised)}
+.langs a:not([aria-current]):hover {background:var(--panel)}
+.hero {position:relative;isolation:isolate;background:var(--panel);overflow:hidden;border-radius:1rem;border:1px solid var(--line)}
+.scene {position:absolute;inset:0 0 0 auto;width:57%;overflow:hidden;z-index:-1}
+.scene:before {
+  content:"";position:absolute;inset:0;background:url("assets/feature.png") right 80% / 175% auto no-repeat;
+}
+.scene:after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--panel),transparent 37%)}
+.title {padding:clamp(2.5rem,5vw,4.1rem) 4.8%}
+.title:before {content:"";display:block;width:5rem;height:.62rem;transform:skew(-33deg);margin:0 0 1rem .23rem;background:repeating-linear-gradient(90deg,var(--action) 0 .65rem,transparent .65rem 1.06rem)}
+h1,h2,p {margin:0}
+h1,h2 {font-family:var(--display);font-weight:700}
+h1 {font-size:clamp(3.4rem,6.25vw,5.12rem);line-height:1.02;letter-spacing:-.015em}
+:lang(tr) h1 {font-size:clamp(3rem,5.3vw,4.4rem)}
+.title p {margin-top:1.1rem;color:var(--muted);font-size:1rem;line-height:1.45}
+.title b {font-weight:600;color:var(--text)}
+.title span {padding:0 .55rem}
+.content {display:grid;grid-template-columns: 25% minmax(0,1fr);gap:7%;padding:3rem 4.8% 4rem}
+aside {align-self:start;position:sticky;top:2rem}
+.kicker {font-size:.88rem;letter-spacing:.095em;color:var(--muted);font-weight:600;margin-bottom:.8rem}
+.toc {display:flex;flex-direction:column}
+.toc a {display:flex;align-items:center;gap:1rem;min-height:3rem;padding:.55rem 0;
+  color:var(--text);font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}
+.toc a:first-child {border-top:1px solid var(--line)}
+.toc a:hover, .toc a:focus-visible {color:var(--action)}
+.toc a:after {content:"";flex:none;width:.35rem;height:.35rem;border:solid var(--muted);border-width:1.5px 1.5px 0 0;transform:rotate(45deg);margin-left:auto;margin-right:.5rem}
+article {min-width:0;max-width:44rem}
+article p {font-size:1.125rem;line-height:1.58;overflow-wrap:anywhere}
+article p+p {margin-top:.85rem}
+.lead {font-size:clamp(1.35rem,2.1vw,1.65rem);font-weight:600;line-height:1.35;letter-spacing:-.015em}
+section {scroll-margin-top:1.5rem;border-top:1px solid var(--line);margin-top:1.8rem;padding-top:1.5rem}
+h2 {font-size:2rem;line-height:1.15;margin-bottom:.7rem}
+section:target h2 {text-decoration:underline var(--action) 2px;text-underline-offset:.2em}
+footer {border-top:1px solid var(--line);color:var(--muted);font-size:.96rem}
+footer .wrap {padding-block:1.25rem}
+footer a {min-height:3rem;font-weight:600}
+@media(max-width:54rem) {
+  .content {display:block;padding:2rem 1.5% 3rem}
+  aside {position:static;margin-bottom:1.7rem}
+  .toc {display:grid;grid-template-columns:1fr 1fr;gap:0 1.5rem}
+  .toc a:first-child {border-top:0}
+  article {max-width:none}
+  .title {padding-block:2.35rem}
+  .scene {width:52%}
+  .scene:before {background-size:175% auto;background-position:right 76%}
+}
+@media(min-width:42.01rem) and (max-width:49rem) {
+  .title p {font-size:.92rem}
+  .title span {padding:0 .25rem}
+  .title h1 {font-size:2.83rem}
+}
+@media(max-width:42rem) {
+  .top {min-height:4.6rem;gap:.25rem}
+  .brand {gap:.46rem;font-size:1.21rem}
+  .brand img {height:2.19rem;width:2.19rem}
+  .langs {gap:0;font-size:.96rem}
+  .langs a {padding:0 .5rem}
+  .title {padding:1.35rem 6.2% 0}
+  .title:before {width:3.75rem;height:.47rem;margin-bottom:.8rem}
+  h1,:lang(tr) h1 {font-size:clamp(2.3rem,10.3vw,3.5rem)}
+  .title p {margin-top:.55rem;font-size:.94rem}
+  .scene {position:relative;width:100%;height:auto;aspect-ratio:2.55}
+  .scene:before {background-size:174% auto;background-position:right 87%}
+  .scene:after {background:linear-gradient(var(--panel),transparent 35%),linear-gradient(90deg,var(--panel),transparent 17%)}
+  .content {padding-top:1.65rem}
+  aside {display:none}
+  article p {font-size:1.08rem;line-height:1.55}
+  article .lead {font-size:1.35rem}
+  section {margin-top:1.5rem;padding-top:1.25rem}
+  h2 {font-size:1.78rem}
+}
+@media(max-width:23rem){
+  .brand {font-size:1.08rem}
+  .brand img {height:2rem;width:2rem}
+  .langs a {padding:0 .35rem;font-size:.9rem}
+  .title span {padding:0 .12rem}
+}
+@media print {
+  :root{color-scheme:light;--text:#111;--bg:white;--panel:white;--muted:#333;--action:#111;--line:#bbb}
+  aside,.scene,.langs,footer,.brand img,.title:before {display:none}
+  .hero {border:0}
+  .wrap {width:100%}
+  .title,.content {display:block;padding:1rem 0}
+  h1,:lang(tr) h1 {font-size:2.2rem}
+  h2 {font-size:1.3rem;break-after:avoid}
+  article p,article .lead {font-size:11pt}
+  section {break-inside:avoid;margin-top:.7rem;padding-top:.7rem}
+}
